@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SwiftSip Coffee House | Specialty Coffee in Asheville, NC — Order Ahead</title>
+<meta name="description" content="SwiftSip Coffee House roasts small-batch specialty coffee in Asheville, NC. Order ahead, walk in, or grab your usual — real espresso, real speed. Visit our River Arts District cafe today.">
+<meta name="keywords" content="coffee shop Asheville, specialty coffee, order ahead coffee, Asheville cafe, SwiftSip Coffee House, coffee roastery">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.swiftsipcoffee.com/">
+<meta property="og:type" content="business.business">
+<meta property="og:title" content="SwiftSip Coffee House | Specialty Coffee, Zero Wait">
+<meta property="og:description" content="Small-batch roasted coffee in Asheville, NC. Order ahead and skip the line.">
+<meta property="og:locale" content="en_US">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "SwiftSip Coffee House",
+  "image": "https://www.swiftsipcoffee.com/og-image.jpg",
+  "@id": "https://www.swiftsipcoffee.com/",
+  "url": "https://www.swiftsipcoffee.com/",
+  "telephone": "+1-828-555-0142",
+  "email": "hello@swiftsipcoffee.com",
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "214 Lexington Avenue",
+    "addressLocality": "Asheville",
+    "addressRegion": "NC",
+    "postalCode": "28801",
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 35.5951,
+    "longitude": -82.5615
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "06:30", "closes": "19:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "07:00", "closes": "18:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/swiftsipcoffee",
+    "https://www.facebook.com/swiftsipcoffee",
+    "https://www.tiktok.com/@swiftsipcoffee"
+  ]
+}
+</script>
+<style>
+  :root{
+    --espresso:#2B1B14;
+    --roast:#6B4028;
+    --paper:#EFE3C8;
+    --paper-light:#F7F0DE;
+    --amber:#DA8A34;
+    --moss:#5C6B47;
+    --ink:#221610;
+    --cream-text:#FBF6EA;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(43,27,20,0.18);
+    font-size:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    font-family:'Public Sans',sans-serif;
+    color:var(--ink);
+    background:var(--paper-light);
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    color:var(--espresso);
+    margin:0 0 .5em;
+    line-height:1.1;
+    font-weight:600;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(247,240,222,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(43,27,20,0.1);
+    transition:box-shadow .3s;
+  }
+  header.scrolled{box-shadow:0 4px 20px rgba(43,27,20,0.12);}
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1180px;margin:0 auto;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;color:var(--espresso);}
+  .logo-mark{width:34px;height:34px;border-radius:50%;background:var(--espresso);position:relative;flex-shrink:0;}
+  .logo-mark::after{content:'';position:absolute;inset:7px;border:2px solid var(--amber);border-radius:50%;border-top-color:transparent;}
+  nav.links{display:flex;gap:28px;align-items:center;}
+  nav.links a{font-weight:600;font-size:.95rem;color:var(--roast);position:relative;padding:4px 0;}
+  nav.links a:hover{color:var(--espresso);}
+  .cta-btn{
+    background:var(--espresso);color:var(--cream-text);
+    padding:12px 22px;border-radius:100px;font-weight:600;font-size:.92rem;
+    border:none;cursor:pointer;transition:transform .2s, background .2s;
+    display:inline-block;
+  }
+  .cta-btn:hover{background:var(--amber);transform:translateY(-2px);}
+  .cta-btn.ghost{background:transparent;color:var(--espresso);border:1.5px solid var(--espresso);}
+  .cta-btn.ghost:hover{background:var(--espresso);color:var(--cream-text);}
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--espresso);cursor:pointer;}
+
+  @media (max-width:860px){
+    nav.links{position:fixed;top:70px;left:0;right:0;background:var(--paper-light);flex-direction:column;
+      padding:20px 24px;gap:18px;transform:translateY(-110%);transition:transform .3s;border-bottom:1px solid rgba(0,0,0,.08);}
+    nav.links.open{transform:translateY(0);}
+    .menu-toggle{display:block;}
+    nav.links .cta-btn{width:100%;text-align:center;}
+  }
+
+  /* HERO */
+  .hero{padding:80px 0 60px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--moss);background:rgba(92,107,71,0.12);
+    padding:6px 14px;border-radius:100px;margin-bottom:18px;
+  }
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);}
+  .hero p.lead{font-size:1.15rem;color:var(--roast);max-width:520px;margin-bottom:28px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;}
+  .stat-row{display:flex;gap:32px;flex-wrap:wrap;}
+  .stat-row .stat b{font-family:'Fraunces',serif;font-size:1.7rem;display:block;color:var(--espresso);}
+  .stat-row .stat span{font-size:.82rem;color:var(--roast);}
+
+  /* Receipt card - signature element */
+  .receipt{
+    background:var(--cream-text);border-radius:6px;padding:26px 24px;
+    box-shadow:var(--shadow);position:relative;max-width:340px;margin-left:auto;
+    font-family:'IBM Plex Mono',monospace;font-size:.85rem;color:var(--ink);
+    transform:rotate(1.5deg);
+  }
+  .receipt::before,.receipt::after{
+    content:'';position:absolute;left:0;right:0;height:14px;
+    background:radial-gradient(circle, transparent 6px, var(--paper-light) 6.5px) 0 0/16px 16px;
+  }
+  .receipt::before{top:-7px;}
+  .receipt::after{bottom:-7px;transform:rotate(180deg);}
+  .receipt h4{font-family:'IBM Plex Mono',monospace;text-align:center;letter-spacing:.08em;font-size:.85rem;margin-bottom:14px;}
+  .receipt .rline{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(43,27,20,0.2);}
+  .receipt .rtotal{display:flex;justify-content:space-between;margin-top:10px;font-weight:600;font-size:1rem;}
+  .steam{position:absolute;top:-40px;right:36px;width:60px;height:60px;opacity:.5;}
+  .steam span{position:absolute;bottom:0;width:6px;height:40px;background:linear-gradient(to top, rgba(43,27,20,0.25), transparent);border-radius:6px;animation:rise 3.5s ease-in-out infinite;}
+  .steam span:nth-child(2){left:16px;animation-delay:.8s;}
+  .steam span:nth-child(3){left:32px;animation-delay:1.6s;}
+  @keyframes rise{0%{transform:translateY(0) scaleY(1);opacity:0;}20%{opacity:.6;}100%{transform:translateY(-46px) scaleY(1.4);opacity:0;}}
+
+  section{padding:88px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .eyebrow{margin-bottom:14px;}
+  .section-head h2{font-size:clamp(1.9rem,3.4vw,2.6rem);}
+  .section-head p{color:var(--roast);font-size:1.05rem;}
+
+  #about{background:var(--paper);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;}}
+  .mv-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px;}
+  @media (max-width:600px){.mv-cards{grid-template-columns:1fr;}}
+  .mv-card{background:var(--cream-text);padding:22px;border-radius:var(--radius);}
+  .mv-card h4{font-size:1.05rem;margin-bottom:8px;}
+  .mv-card p{font-size:.92rem;color:var(--roast);margin:0;}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px;}
+  @media (max-width:700px){.team-grid{grid-template-columns:1fr;}}
+  .team-card{text-align:center;}
+  .avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--roast),var(--espresso));display:flex;align-items:center;justify-content:center;color:var(--cream-text);font-family:'Fraunces',serif;font-size:1.4rem;}
+  .team-card h4{margin-bottom:2px;font-size:1rem;}
+  .team-card span{font-size:.82rem;color:var(--roast);font-family:'IBM Plex Mono',monospace;}
+
+  /* MENU / SERVICES */
+  .daypart-tabs{display:flex;gap:10px;margin-bottom:36px;flex-wrap:wrap;}
+  .daypart-tab{
+    font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:9px 18px;border-radius:100px;
+    border:1.5px solid rgba(43,27,20,0.25);background:transparent;cursor:pointer;color:var(--roast);
+  }
+  .daypart-tab.active{background:var(--espresso);color:var(--cream-text);border-color:var(--espresso);}
+  .menu-panel{display:none;}
+  .menu-panel.active{display:grid;}
+  .menu-panel{grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media (max-width:700px){.menu-panel{grid-template-columns:1fr;}}
+  .menu-item{
+    display:flex;justify-content:space-between;gap:16px;padding:20px;background:var(--cream-text);
+    border-radius:var(--radius);border-left:3px solid var(--amber);
+  }
+  .menu-item h4{font-size:1.02rem;margin-bottom:4px;}
+  .menu-item p{font-size:.88rem;color:var(--roast);margin:0;}
+  .menu-item .price{font-family:'IBM Plex Mono',monospace;font-weight:500;white-space:nowrap;color:var(--espresso);}
+
+  /* WHY CHOOSE US */
+  #why{background:var(--espresso);color:var(--cream-text);}
+  #why h2{color:var(--cream-text);}
+  #why .section-head p{color:rgba(251,246,234,0.75);}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  @media (max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.why-grid{grid-template-columns:1fr;}}
+  .why-card{background:rgba(251,246,234,0.06);border:1px solid rgba(251,246,234,0.14);padding:26px 22px;border-radius:var(--radius);}
+  .why-card .mark{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:.8rem;margin-bottom:10px;}
+  .why-card h4{color:var(--cream-text);font-size:1.05rem;margin-bottom:8px;}
+  .why-card p{color:rgba(251,246,234,0.7);font-size:.9rem;margin:0;}
+
+  /* GALLERY */
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:800px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.gallery-grid{grid-template-columns:1fr;}}
+  .photo-block{
+    aspect-ratio:4/3;border-radius:var(--radius);position:relative;overflow:hidden;
+    display:flex;align-items:flex-end;padding:16px;color:var(--cream-text);font-weight:600;font-size:.92rem;
+  }
+  .photo-block span.cap{position:relative;z-index:1;}
+  .photo-block::before{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(0,0,0,.55), rgba(0,0,0,0) 60%);z-index:0;}
+  .p1{background:linear-gradient(135deg,#6B4028,#2B1B14);}
+  .p2{background:linear-gradient(135deg,#DA8A34,#6B4028);}
+  .p3{background:linear-gradient(135deg,#5C6B47,#2B1B14);}
+  .p4{background:linear-gradient(135deg,#8a5a35,#3a251b);}
+  .p5{background:linear-gradient(135deg,#c9762c,#4a2e1d);}
+  .p6{background:linear-gradient(135deg,#3f4a34,#211a12);}
+
+  /* TESTIMONIALS */
+  #testimonials{background:var(--paper);}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+  .testi-card{
+    background:var(--cream-text);padding:26px 22px;border-radius:6px;box-shadow:var(--shadow);
+    font-family:'IBM Plex Mono',monospace;position:relative;
+  }
+  .testi-card .stars{color:var(--amber);letter-spacing:2px;margin-bottom:10px;font-size:.95rem;}
+  .testi-card p.quote{font-family:'Public Sans',sans-serif;font-size:.95rem;color:var(--ink);margin-bottom:14px;}
+  .testi-card .who{font-size:.78rem;color:var(--roast);border-top:1px dashed rgba(43,27,20,0.25);padding-top:10px;}
+
+  /* FAQ */
+  .faq-list{max-width:760px;}
+  details{
+    background:var(--cream-text);border-radius:var(--radius);margin-bottom:12px;padding:18px 22px;
+    border:1px solid rgba(43,27,20,0.08);
+  }
+  summary{cursor:pointer;font-weight:600;font-family:'Fraunces',serif;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:'+';font-family:'IBM Plex Mono',monospace;font-size:1.3rem;color:var(--amber);}
+  details[open] summary::after{content:'–';}
+  details p{margin:14px 0 0;color:var(--roast);font-size:.95rem;}
+
+  /* BLOG */
+  #blog{background:var(--paper);}
+  .blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:900px){.blog-grid{grid-template-columns:1fr;}}
+  .blog-card{background:var(--cream-text);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+  .blog-card .thumb{height:150px;}
+  .blog-card .body{padding:20px;}
+  .blog-card .tag{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--moss);text-transform:uppercase;letter-spacing:.06em;}
+  .blog-card h4{margin:8px 0 8px;font-size:1.05rem;}
+  .blog-card a.readmore{font-size:.85rem;font-weight:600;color:var(--amber);}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .field{margin-bottom:16px;}
+  .field label{display:block;font-size:.85rem;font-weight:600;margin-bottom:6px;color:var(--roast);}
+  .field input,.field textarea{
+    width:100%;padding:12px 14px;border-radius:8px;border:1.5px solid rgba(43,27,20,0.2);
+    font-family:'Public Sans',sans-serif;font-size:.95rem;background:var(--cream-text);color:var(--ink);
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber);}
+  .field .error{color:#a33d2b;font-size:.78rem;margin-top:4px;display:none;}
+  .field.invalid input,.field.invalid textarea{border-color:#a33d2b;}
+  .field.invalid .error{display:block;}
+  .contact-info-card{background:var(--espresso);color:var(--cream-text);padding:32px;border-radius:var(--radius);}
+  .contact-info-card h3{color:var(--cream-text);}
+  .contact-info-card .row{display:flex;gap:12px;margin-bottom:16px;font-size:.95rem;}
+  .contact-info-card .row b{font-family:'IBM Plex Mono',monospace;font-weight:500;color:var(--amber);min-width:20px;}
+  .map-embed{border-radius:var(--radius);overflow:hidden;margin-top:20px;border:1px solid rgba(251,246,234,0.2);}
+  .map-embed iframe{width:100%;height:220px;border:0;display:block;}
+  .social-row{display:flex;gap:12px;margin-top:18px;}
+  .social-row a{width:38px;height:38px;border-radius:50%;background:rgba(251,246,234,0.12);display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+  .submit-msg{display:none;background:rgba(92,107,71,0.15);color:var(--moss);padding:12px 16px;border-radius:8px;font-size:.9rem;margin-top:10px;}
+
+  /* NEWSLETTER */
+  #newsletter{background:var(--moss);color:var(--cream-text);text-align:center;}
+  #newsletter h2{color:var(--cream-text);}
+  #newsletter p{color:rgba(251,246,234,0.85);max-width:480px;margin:0 auto 26px;}
+  .news-form{display:flex;gap:10px;max-width:420px;margin:0 auto;flex-wrap:wrap;justify-content:center;}
+  .news-form input{flex:1;min-width:200px;padding:13px 16px;border-radius:100px;border:none;font-family:'Public Sans',sans-serif;}
+  .news-form button{border:none;}
+
+  footer{background:var(--espresso);color:rgba(251,246,234,0.8);padding:56px 0 24px;font-size:.9rem;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:36px;}
+  @media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:520px){.foot-grid{grid-template-columns:1fr;}}
+  footer h4{color:var(--cream-text);font-family:'Fraunces',serif;font-size:1rem;margin-bottom:14px;}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer li{margin-bottom:8px;}
+  footer a:hover{color:var(--amber);}
+  .foot-bottom{border-top:1px solid rgba(251,246,234,0.14);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:rgba(251,246,234,0.55);}
+
+  .whatsapp-btn{
+    position:fixed;bottom:22px;right:22px;width:58px;height:58px;border-radius:50%;
+    background:#3fae53;color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);z-index:200;font-size:1.6rem;
+  }
+  .whatsapp-btn:hover{transform:scale(1.06);}
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="navbar">
+    <a href="#home" class="logo"><span class="logo-mark" aria-hidden="true"></span> SwiftSip Coffee House</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+    <nav class="links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="cta-btn">Order Ahead</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HOME / HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Specialty Coffee · Zero Wait</span>
+      <h1>Order ahead.<br>Sip sooner.</h1>
+      <p class="lead">SwiftSip roasts small-batch beans right here in Asheville and gets your cup into your hands before the line even finishes forming. Real espresso, real speed, no shortcuts on the coffee itself.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="cta-btn">Get a Free Quote for Events</a>
+        <a href="#menu" class="cta-btn ghost">See the Menu</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><b>12</b><span>Years roasting</span></div>
+        <div class="stat"><b>40K+</b><span>Cups a month</span></div>
+        <div class="stat"><b>3</b><span>Asheville locations</span></div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="receipt">
+        <h4>★ SWIFTSIP TICKET ★</h4>
+        <div class="rline"><span>Cortado</span><span>4.25</span></div>
+        <div class="rline"><span>Maple Oat Latte</span><span>5.50</span></div>
+        <div class="rline"><span>Butter Croissant</span><span>3.75</span></div>
+        <div class="rtotal"><span>Ready in</span><span>3 MIN</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow">Our Story</span>
+      <h2>Started in a garage. Still roasting like it.</h2>
+      <p>In 2013, two friends — Mara and Theo — got tired of choosing between coffee that was fast and coffee that was good. They started roasting in a rented garage in West Asheville, selling bags out of a hatchback at the tailgate market. Today SwiftSip runs three cafés across the city, but the beans are still roasted in-house every week, in batches small enough that the roaster can taste every one.</p>
+      <div class="mv-cards">
+        <div class="mv-card">
+          <h4>Our Mission</h4>
+          <p>Serve genuinely excellent coffee, fast enough that speed is never the reason someone skips their cup.</p>
+        </div>
+        <div class="mv-card">
+          <h4>Our Vision</h4>
+          <p>Be the café Asheville trusts for its first cup and its last errand of the day — honest, quick, and always fresh.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow">The People Behind the Bar</span>
+      <h2>Meet the team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar" aria-hidden="true">MW</div>
+          <h4>Mara Whitfield</h4>
+          <span>Co-Founder &amp; Head Roaster</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar" aria-hidden="true">TA</div>
+          <h4>Theo Alvarez</h4>
+          <span>Co-Founder &amp; Operations</span>
+        </div>
+        <div class="team-card">
+          <div class="avatar" aria-hidden="true">PN</div>
+          <h4>Priya Nandakumar</h4>
+          <span>Head Barista Trainer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU / SERVICES -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Featured Menu</span>
+      <h2>What's brewing, by daypart</h2>
+      <p>The menu shifts with the day — bright and simple in the morning, cooled off by midday, and quieter by evening. Order ahead for any of it.</p>
+    </div>
+
+    <div class="daypart-tabs" role="tablist">
+      <button class="daypart-tab active" data-tab="morning">Morning · 6:30–11am</button>
+      <button class="daypart-tab" data-tab="midday">Midday · 11am–3pm</button>
+      <button class="daypart-tab" data-tab="evening">Evening · 3–7pm</button>
+    </div>
+
+    <div class="menu-panel active" id="morning">
+      <div class="menu-item"><div><h4>Drip of the Day</h4><p>Rotating single-origin, brewed fresh every 30 minutes.</p></div><span class="price mono">$3.25</span></div>
+      <div class="menu-item"><div><h4>Cortado</h4><p>Equal parts espresso and steamed milk, no foam theatrics.</p></div><span class="price mono">$4.25</span></div>
+      <div class="menu-item"><div><h4>Maple Oat Latte</h4><p>House-made maple syrup, oat milk, double shot.</p></div><span class="price mono">$5.50</span></div>
+      <div class="menu-item"><div><h4>Butter Croissant</h4><p>Baked before sunrise at our River Arts kitchen.</p></div><span class="price mono">$3.75</span></div>
+    </div>
+
+    <div class="menu-panel" id="midday">
+      <div class="menu-item"><div><h4>Iced Horchata Latte</h4><p>Cinnamon-rice horchata over a slow-pulled espresso shot.</p></div><span class="price mono">$5.75</span></div>
+      <div class="menu-item"><div><h4>Cold Brew Flight</h4><p>Three 4oz pours from three different origins.</p></div><span class="price mono">$6.50</span></div>
+      <div class="menu-item"><div><h4>Turkey Pesto Panini</h4><p>Local turkey, basil pesto, provolone, pressed to order.</p></div><span class="price mono">$8.95</span></div>
+      <div class="menu-item"><div><h4>Matcha Tonic</h4><p>Ceremonial matcha over tonic water and citrus.</p></div><span class="price mono">$5.25</span></div>
+    </div>
+
+    <div class="menu-panel" id="evening">
+      <div class="menu-item"><div><h4>Affogato</h4><p>A shot of espresso poured over house vanilla-bean gelato.</p></div><span class="price mono">$5.95</span></div>
+      <div class="menu-item"><div><h4>Decaf Old Fashioned</h4><p>Decaf espresso, orange bitters, a twist — coffee's answer to last call.</p></div><span class="price mono">$5.50</span></div>
+      <div class="menu-item"><div><h4>Chocolate Espresso Tart</h4><p>Dark chocolate ganache, espresso-soaked crust.</p></div><span class="price mono">$4.95</span></div>
+      <div class="menu-item"><div><h4>Herbal Tea Service</h4><p>Loose-leaf pot for two, steeped tableside.</p></div><span class="price mono">$6.00</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Why Choose SwiftSip</span>
+      <h2>Fast doesn't mean cutting corners</h2>
+      <p>Every shortcut we take is in the wait time, never in the cup.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="mark">01 · APP</div>
+        <h4>Order-ahead app</h4>
+        <p>Skip the line entirely — your ticket's printing before you park.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">02 · BEANS</div>
+        <h4>Roasted weekly, in-house</h4>
+        <p>Small batches roasted on-site, never sitting in a warehouse for months.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">03 · TRAINING</div>
+        <h4>80 hours before the bar</h4>
+        <p>Every barista trains extensively before serving a single customer.</p>
+      </div>
+      <div class="why-card">
+        <div class="mark">04 · SOURCING</div>
+        <h4>Compostable cups, local dairy</h4>
+        <p>Milk from a farm 20 minutes away, cups that break down in weeks, not centuries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Gallery</span>
+      <h2>A look inside SwiftSip</h2>
+      <p>Photos below are placeholders for this educational demo — swap in real photography from each location.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="photo-block p1" role="img" aria-label="Roastery floor with burlap sacks of green coffee beans"><span class="cap">The roastery floor</span></div>
+      <div class="photo-block p2" role="img" aria-label="Close-up of latte art in a ceramic cup"><span class="cap">Latte art, close up</span></div>
+      <div class="photo-block p3" role="img" aria-label="Baristas working the espresso bar during morning rush"><span class="cap">Morning rush at the bar</span></div>
+      <div class="photo-block p4" role="img" aria-label="Corner reading nook with armchairs and bookshelves"><span class="cap">The corner reading nook</span></div>
+      <div class="photo-block p5" role="img" aria-label="Weekend group cupping and tasting class"><span class="cap">Saturday cupping class</span></div>
+      <div class="photo-block p6" role="img" aria-label="Steel cold brew batch tanks in the back kitchen"><span class="cap">Cold brew batch tanks</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Reviews</span>
+      <h2>What regulars are saying</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="quote">I order from the app on my walk over and it's genuinely ready when I get there. Every single time.</p>
+        <div class="who">— Danielle R., Montford</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <p class="quote">The cold brew flight is the best three dollars-worth of decision-making I've done all year.</p>
+        <div class="who">— Marcus T., West Asheville</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars" aria-label="4 out of 5 stars">★★★★☆</div>
+        <p class="quote">Great coffee, great staff. Gets busy on weekends but they move through the line fast.</p>
+        <div class="who">— Aisha K., River Arts District</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Common questions</h2>
+    </div>
+    <div class="faq-list">
+      <details open>
+        <summary>Can I order ahead from my phone?</summary>
+        <p>Yes — order through our app or website and your ticket starts printing immediately. Most orders are ready in 3–5 minutes.</p>
+      </details>
+      <details>
+        <summary>Do you offer non-dairy milk options?</summary>
+        <p>We carry oat, almond, and soy milk at no extra charge across all three locations.</p>
+      </details>
+      <details>
+        <summary>Is there seating and WiFi for working?</summary>
+        <p>All locations have free WiFi and seating. Our Lexington Avenue café has a dedicated quiet corner for laptop work.</p>
+      </details>
+      <details>
+        <summary>Do you roast your own beans?</summary>
+        <p>Yes, every bean is roasted in-house in small weekly batches by our head roaster, Mara.</p>
+      </details>
+      <details>
+        <summary>Do you cater office meetings or events?</summary>
+        <p>We do — box drip service, cold brew kegs, and pastry platters. Reach out through the contact form for a free quote.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">From the Journal</span>
+      <h2>Notes from the roastery</h2>
+    </div>
+    <div class="blog-grid">
+      <article class="blog-card">
+        <div class="thumb p2" role="img" aria-label="Cupping table with rows of coffee tasting bowls"></div>
+        <div class="body">
+          <span class="tag">Roasting</span>
+          <h4>How we cup-test every new bean lot</h4>
+          <a href="#" class="readmore">Read the post →</a>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="thumb p5" role="img" aria-label="Green coffee beans in a wooden scoop"></div>
+        <div class="body">
+          <span class="tag">Sourcing</span>
+          <h4>The honest case for robusta</h4>
+          <a href="#" class="readmore">Read the post →</a>
+        </div>
+      </article>
+      <article class="blog-card">
+        <div class="thumb p3" role="img" aria-label="Barista trainee practicing pour technique"></div>
+        <div class="body">
+          <span class="tag">Training</span>
+          <h4>Behind the bar: training a SwiftSip barista</h4>
+          <a href="#" class="readmore">Read the post →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="container">
+    <h2>Get "The Grind" in your inbox</h2>
+    <p>One short email a week — new menu drops, roastery notes, and first access to seasonal specials.</p>
+    <form class="news-form" id="newsForm">
+      <label for="newsEmail" class="sr-only">Email address</label>
+      <input type="email" id="newsEmail" placeholder="you@email.com" required>
+      <button type="submit" class="cta-btn">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Come in, or send a message first</h2>
+      <p>Questions, catering requests, or a free quote for your next office order — we read every message.</p>
+    </div>
+    <div class="contact-grid">
+      <form id="contactForm" novalidate>
+        <div class="field" id="nameField">
+          <label for="cname">Full name</label>
+          <input type="text" id="cname" name="name" required>
+          <span class="error">Please enter your name.</span>
+        </div>
+        <div class="field" id="emailField">
+          <label for="cemail">Email address</label>
+          <input type="email" id="cemail" name="email" required>
+          <span class="error">Please enter a valid email address.</span>
+        </div>
+        <div class="field" id="phoneField">
+          <label for="cphone">Phone (optional)</label>
+          <input type="tel" id="cphone" name="phone">
+        </div>
+        <div class="field" id="msgField">
+          <label for="cmsg">Message</label>
+          <textarea id="cmsg" name="message" rows="4" required></textarea>
+          <span class="error">Please enter a message.</span>
+        </div>
+        <button type="submit" class="cta-btn">Send Message</button>
+        <div class="submit-msg" id="submitMsg">Thanks — we'll get back to you within one business day.</div>
+      </form>
+
+      <div class="contact-info-card">
+        <h3>SwiftSip Coffee House</h3>
+        <div class="row"><b>📍</b><span>214 Lexington Avenue, Asheville, NC 28801</span></div>
+        <div class="row"><b>📞</b><span>(828) 555-0142</span></div>
+        <div class="row"><b>✉</b><span>hello@swiftsipcoffee.com</span></div>
+        <div class="row"><b>🕒</b><span>Mon–Fri 6:30am–7pm · Sat–Sun 7am–6pm</span></div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps?q=214+Lexington+Avenue,+Asheville,+NC+28801&output=embed" loading="lazy" title="Map showing SwiftSip Coffee House location in Asheville, NC" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <div class="social-row">
+          <a href="https://www.instagram.com/swiftsipcoffee" aria-label="SwiftSip on Instagram">IG</a>
+          <a href="https://www.facebook.com/swiftsipcoffee" aria-label="SwiftSip on Facebook">FB</a>
+          <a href="https://www.tiktok.com/@swiftsipcoffee" aria-label="SwiftSip on TikTok">TT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <h4>SwiftSip Coffee House</h4>
+        <p style="max-width:280px;color:rgba(251,246,234,0.7);font-size:.9rem;">Small-batch roasted coffee in Asheville, NC. Order ahead, walk in, or send us a catering request.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Business Hours</h4>
+        <ul>
+          <li>Mon–Fri: 6:30am–7pm</li>
+          <li>Sat–Sun: 7am–6pm</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li>(828) 555-0142</li>
+          <li>hello@swiftsipcoffee.com</li>
+          <li>214 Lexington Ave, Asheville, NC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 SwiftSip Coffee House. All rights reserved.</span>
+      <span>Educational demo site — not a real business.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/18285550142" class="whatsapp-btn" aria-label="Chat with us on WhatsApp" target="_blank" rel="noopener">☎</a>
+
+<script>
+  // Sticky header shadow
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', false);
+  }));
+
+  // Daypart menu tabs
+  const tabs = document.querySelectorAll('.daypart-tab');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Contact form validation
+  const form = document.getElementById('contactForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const name = document.getElementById('cname');
+    const email = document.getElementById('cemail');
+    const msg = document.getElementById('cmsg');
+
+    const toggle = (input, fieldId, ok) => {
+      document.getElementById(fieldId).classList.toggle('invalid', !ok);
+      if (!ok) valid = false;
+    };
+
+    toggle(name, 'nameField', name.value.trim().length > 1);
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    toggle(email, 'emailField', emailOk);
+    toggle(msg, 'msgField', msg.value.trim().length > 3);
+
+    if (valid) {
+      document.getElementById('submitMsg').style.display = 'block';
+      form.reset();
+    }
+  });
+
+  // Newsletter fake submit
+  document.getElementById('newsForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.querySelector('input').value = '';
+    alert("Subscribed! Welcome to The Grind.");
+  });
+</script>
+
+</body>
+</html>
